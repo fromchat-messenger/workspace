@@ -1,0 +1,106 @@
+{
+	"folders": [
+		{
+			"path": "backend"
+		},
+		{
+			"path": "app"
+		},
+		{
+			"path": "web"
+		},
+		{
+			"path": "deployment"
+		}
+	],
+	"settings": {
+		"task.allowAutomaticTasks": "on",
+		"npm.autoDetect": "off",
+		"typescript.tsc.autoDetect": "off"
+	},
+	"tasks": {
+		"version": "2.0.0",
+		"tasks": [
+			{
+				"label": "Backend",
+				"type": "shell",
+				"command": "bash ./scripts/dev.sh",
+				"options": {
+					"cwd": "${workspaceFolder:backend}"
+				},
+				"presentation": {
+					"echo": true,
+					"reveal": "always",
+					"focus": false,
+					"panel": "dedicated",
+					"group": "backend",
+					"showReuseMessage": false
+				},
+				"isBackground": true,
+				"problemMatcher": {
+					"owner": "fromchat-backend",
+					"pattern": {
+						"regexp": "^$"
+					},
+					"background": {
+						"activeOnStart": true,
+						"beginsPattern": ".",
+						"endsPattern": "(Watch enabled|watching|Started|Uvicorn running|Application startup complete)"
+					}
+				}
+			},
+			{
+				"label": "Web",
+				"type": "shell",
+				"command": "npm run frontend:dev",
+				"options": {
+					"cwd": "${workspaceFolder:web}"
+				},
+				"presentation": {
+					"echo": true,
+					"reveal": "always",
+					"focus": false,
+					"panel": "dedicated",
+					"group": "web",
+					"showReuseMessage": false
+				},
+				"isBackground": true,
+				"problemMatcher": {
+					"owner": "fromchat-web",
+					"pattern": {
+						"regexp": "^$"
+					},
+					"background": {
+						"activeOnStart": true,
+						"beginsPattern": ".",
+						"endsPattern": "(Local:|ready in|VITE)"
+					}
+				}
+			},
+			{
+				"label": "Backend + Web",
+				"dependsOn": [
+					"Backend",
+					"Web"
+				],
+				"dependsOrder": "parallel",
+				"group": {
+					"kind": "build",
+					"isDefault": true
+				},
+				"runOptions": {
+					"runOn": "folderOpen"
+				},
+				"problemMatcher": [],
+				"presentation": {
+					"echo": false,
+					"reveal": "silent",
+					"focus": false,
+					"panel": "shared",
+					"showReuseMessage": false,
+					"clear": false
+				}
+			}
+		]
+	}
+}
